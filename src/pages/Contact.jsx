@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react'
+import { API_URL } from '../config'
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -25,7 +26,7 @@ function Contact() {
     setIsSubmitting(true)
     
     try {
-      const response = await fetch('http://localhost:5000/api/contact', {
+      const response = await fetch(`${API_URL}/api/contact`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -48,7 +49,7 @@ function Contact() {
       } else {
         setSubmitMessage('שגיאה בשליחת ההודעה. נסה שוב.')
       }
-    } catch (error) {
+    } catch {
       setSubmitMessage('שגיאה בשליחת ההודעה. נסה שוב.')
     } finally {
       setIsSubmitting(false)

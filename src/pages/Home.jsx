@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import ProductCard from '../components/ProductCard'
+import { API_URL } from '../config'
 
 function Home() {
   const [featuredProducts, setFeaturedProducts] = useState([])
@@ -11,7 +12,7 @@ function Home() {
 
   const fetchFeaturedProducts = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/products/featured')
+      const response = await fetch(`${API_URL}/api/products/featured`)
       const data = await response.json()
       
       if (data.success) {

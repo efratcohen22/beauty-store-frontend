@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import ProductCard from '../components/ProductCard'
+import { API_URL } from '../config'
 
 function Products() {
   const [products, setProducts] = useState([])
@@ -12,7 +13,7 @@ function Products() {
 
   const fetchProducts = async () => {
     try {
-      let url = 'http://localhost:5000/api/products'
+      let url = `${API_URL}/api/products`
       if (selectedCategory !== 'all') {
         url += `?category=${selectedCategory}`
       }
