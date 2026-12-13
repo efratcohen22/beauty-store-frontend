@@ -49,7 +49,7 @@ npm run dev    # http://localhost:5173
 |---|---|---|
 | `VITE_API_URL` | `http://localhost:5000` | Base URL of the API |
 
-Other commands: `npm run build` and `npm run lint`.
+Other commands: `npm test`, `npm run build`, and `npm run lint`. The tests cover the cart and the catalog against a stubbed API, and GitHub Actions runs all three on every pull request.
 
 ## Screenshots
 
@@ -62,4 +62,4 @@ Other commands: `npm run build` and `npm run lint`.
 - Connect login, registration, and checkout to the existing API endpoints.
 - Persist the cart. It resets on a page reload.
 - Show an error message when the API is unreachable. Today the list stays empty.
-- Add automated tests. There are none yet.
+- Add tests for the product, contact, and checkout pages.
