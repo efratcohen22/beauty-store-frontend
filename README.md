@@ -1,106 +1,65 @@
-# 🏠 Beauty Store - חנות בית היופי
+# Beauty Store: frontend
 
-Full-stack e-commerce platform for home decoration and design products.
+A Hebrew, right-to-left storefront for home and design products, built with React. It works with [beauty-store-backend](https://github.com/efratcohen22/beauty-store-backend), an Express and MongoDB API.
 
-![Homepage](./screenshots/homepage.png)
+![Home page](./screenshots/homepage.png)
 
-## 🌟 Live Demo
-- **Frontend Repository**: [React Frontend](https://github.com/efratcohen22/beauty-store-frontend)
-- **Backend Repository**: [Node.js API](https://github.com/efratcohen22/beauty-store-backend)
+## What works
 
-## ✨ Key Features
+| Area | Status |
+|---|---|
+| Home page with featured products | Loads from the API |
+| Product catalog with category filter | Loads from the API |
+| Product detail page | Loads from the API |
+| Cart (add, update, remove, totals) | Client side, kept in React state |
+| Contact form | Submits to the API |
+| Checkout | Form and order summary only. Submission is simulated, and no order or payment is sent |
+| Login and registration pages | Placeholders. The API supports both, but the UI is not built yet |
 
-### 🛍️ E-commerce Functionality
-- **Product Catalog** with search and category filtering
-- **Shopping Cart** with real-time quantity updates
-- **Product Details** pages with image display
-- **Checkout Flow** with form validation
-- **Contact System** with backend integration
+There is no hosted demo. The catalog needs the backend running locally.
 
-### 🎨 User Experience
-- **RTL Support** for Hebrew language
-- **Responsive Design** across all devices
-- **Modern UI/UX** with clean aesthetics
-- **Interactive Elements** with smooth transitions
+## Architecture
 
-## 📱 Screenshots
+```mermaid
+flowchart LR
+    Pages["Pages<br/>React Router"] --> Cart["CartContext<br/>useReducer"]
+    Pages -->|fetch| API["beauty-store-backend<br/>Express API"]
+    API --> DB[("MongoDB")]
+```
 
-### Homepage with Featured Products
-![Homepage](./screenshots/homepage.png)
+- `src/pages/`: one component per route
+- `src/components/`: header, footer, product card
+- `src/context/CartContext.jsx`: cart state and actions
+- `src/config.js`: API base URL
 
-### Products Catalog with Filtering
-![Products](./screenshots/products.png)
+## Stack
 
-### Product Detail Page
-![Product Detail](./screenshots/product-detail.png)
+React 19, React Router 7, Vite 6, Lucide icons, and CSS.
 
-### Shopping Cart
-![Cart](./screenshots/cart.png)
+## Run locally
 
-### Contact Form
-![Contact](./screenshots/contact.png)
-
-## 🛠️ Technical Stack
-
-### Frontend Technologies
-- **React 18** with modern Hooks
-- **React Router DOM** for SPA navigation
-- **Context API** for state management
-- **Lucide React** for consistent iconography
-- **CSS3** with RTL and responsive design
-
-### Backend Technologies
-- **Node.js + Express** RESTful API
-- **MongoDB + Mongoose** for data persistence
-- **JWT Authentication** for security
-- **Bcrypt** for password hashing
-- **Joi Validation** for data integrity
-
-## 🚀 Architecture Highlights
-
-- **Full-Stack Development** with separate frontend/backend
-- **RESTful API Design** with proper HTTP methods
-- **Component-Based Architecture** for reusability
-- **State Management** with React Context
-- **Database Modeling** with Mongoose schemas
-- **Security Best Practices** with CORS, validation, and hashing
-
-## 🎯 Development Features
-
-### Code Quality
-- **Modern JavaScript** (ES6+)
-- **React Best Practices** (Hooks, Context, Components)
-- **Clean Code Structure** with organized folders
-- **Git Version Control** with meaningful commits
-
-### User Experience
-- **Hebrew RTL Support** throughout the application
-- **Loading States** for better UX
-- **Error Handling** with user-friendly messages
-- **Form Validation** on client and server side
-
-## 📊 Project Scope
-
-This project demonstrates expertise in:
-- **Frontend Development** with React ecosystem
-- **Backend Development** with Node.js and Express
-- **Database Design** and management
-- **API Development** and integration
-- **UI/UX Design** with attention to detail
-- **Full-Stack Integration** between all layers
-
-## 🔧 Quick Start
+Requires Node.js 20 or later and a running backend ([setup](https://github.com/efratcohen22/beauty-store-backend#run-locally)).
 
 ```bash
-# Backend Setup
-git clone https://github.com/efratcohen22/beauty-store-backend.git
-cd beauty-store-backend
-npm install
-npm run seed
-npm run dev
+npm ci
+npm run dev    # http://localhost:5173
+```
 
-# Frontend Setup
-git clone https://github.com/efratcohen22/beauty-store-frontend.git
-cd beauty-store-frontend
-npm install
-npm run dev
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_API_URL` | `http://localhost:5000` | Base URL of the API |
+
+Other commands: `npm run build` and `npm run lint`.
+
+## Screenshots
+
+| Catalog | Product | Cart |
+|---|---|---|
+| ![Catalog](./screenshots/products.png) | ![Product](./screenshots/product-detail.png) | ![Cart](./screenshots/cart.png) |
+
+## Limitations and next steps
+
+- Connect login, registration, and checkout to the existing API endpoints.
+- Persist the cart. It resets on a page reload.
+- Show an error message when the API is unreachable. Today the list stays empty.
+- Add automated tests. There are none yet.
