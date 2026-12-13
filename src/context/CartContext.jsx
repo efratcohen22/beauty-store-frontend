@@ -1,10 +1,10 @@
-import React, { createContext, useContext, useReducer, useEffect } from 'react'
+import React, { createContext, useContext, useReducer } from 'react'
 
 const CartContext = createContext()
 
 const cartReducer = (state, action) => {
   switch (action.type) {
-    case 'ADD_ITEM':
+    case 'ADD_ITEM': {
       const existingItem = state.items.find(item => item._id === action.payload._id)
       
       if (existingItem) {
@@ -22,6 +22,7 @@ const cartReducer = (state, action) => {
           items: [...state.items, action.payload]
         }
       }
+    }
     
     case 'REMOVE_ITEM':
       return {

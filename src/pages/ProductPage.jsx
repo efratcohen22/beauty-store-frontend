@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { API_URL } from '../config'
 
 function ProductPage() {
   const { id } = useParams()
@@ -15,7 +16,7 @@ function ProductPage() {
 
   const fetchProduct = async () => {
     try {
-      const response = await fetch(`http://localhost:5000/api/products/${id}`)
+      const response = await fetch(`${API_URL}/api/products/${id}`)
       const data = await response.json()
       
       if (data.success) {
